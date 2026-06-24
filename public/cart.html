@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart | ShopSphere</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+.cart-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.cart-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+    color:#1f2937;
+}
+
+.cart-layout{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+.cart-items{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-item:last-child{
+    border:none;
+}
+
+.item-info{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.item-img{
+    width:80px;
+    height:80px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.item-name{
+    font-weight:600;
+    font-size:18px;
+}
+
+.item-price{
+    color:#2563eb;
+    font-weight:600;
+}
+
+.summary{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    height:fit-content;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.summary h3{
+    margin-bottom:20px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+}
+
+.checkout-btn{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.checkout-btn:hover{
+    transform:translateY(-2px);
+    background:#1d4ed8;
+}
+
+.empty-cart{
+    text-align:center;
+    padding:80px;
+    font-size:24px;
+    color:#777;
+}
+
+@media(max-width:768px){
+
+.cart-layout{
+    grid-template-columns:1fr;
+}
+
+.cart-title{
+    font-size:30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        ShopSphere
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </div>
+
+</nav>
+
+<!-- Cart Section -->
+
+<div class="cart-container">
+
+    <h1 class="cart-title">
+        🛒 Shopping Cart
+    </h1>
+
+    <div class="cart-layout">
+
+        <div class="cart-items">
+
+            <div id="cartItems">
+
+                <div class="empty-cart">
+                    Your Cart is Empty
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="summary">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Total Items</span>
+                <span id="itemCount">0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Total Price</span>
+                <span id="total">₹0</span>
+            </div>
+
+            <button class="checkout-btn"
+            onclick="checkout()">
+                Place Order
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <h3>ShopSphere</h3>
+
+    <p>Secure Shopping Experience</p>
+
+</footer>
+
+<script src="js/cart.js"></script>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+document.getElementById("itemCount")
+.innerText = cart.length;
+
+document.getElementById("total")
+.innerText = "₹" + (cart.length * 1000);
+
+</script>
+
+</body>
+</html>

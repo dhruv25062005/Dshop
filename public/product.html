@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.product-container{
+    max-width:1200px;
+    margin:50px auto;
+    padding:20px;
+}
+
+.product-card{
+    display:flex;
+    gap:50px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.product-card img{
+    width:450px;
+    height:450px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.product-info{
+    flex:1;
+}
+
+.product-info h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.product-info p{
+    margin-bottom:20px;
+    color:#555;
+    line-height:1.8;
+}
+
+.price{
+    font-size:32px;
+    color:#2563eb;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.buy-btn{
+    padding:15px 30px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.back-btn{
+    margin:20px;
+    padding:10px 20px;
+    border:none;
+    background:#111827;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<button class="back-btn" onclick="history.back()">
+← Back
+</button>
+
+<div class="product-container">
+
+<div id="productDetails">
+
+<h2>Loading Product...</h2>
+
+</div>
+
+</div>
+
+<script src="js/cart.js"></script>
+
+<script>
+
+const params =
+new URLSearchParams(window.location.search);
+
+const productId =
+params.get("id");
+
+if(productId){
+
+fetch(`/api/products/${productId}`)
+
+.then(res => res.json())
+
+.then(product => {
+
+document.getElementById("productDetails")
+.innerHTML = `
+
+<div class="product-card">
+
+<img src="${product.image}">
+
+<div class="product-info">
+
+<h1>${product.name}</h1>
+
+<p>${product.description}</p>
+
+<div class="price">
+₹${product.price}
+</div>
+
+<button
+class="buy-btn"
+onclick="addToCart('${product._id}')">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+`;
+
+})
+
+.catch(error=>{
+
+document.getElementById("productDetails")
+.innerHTML =
+"<h2>Product Not Found</h2>";
+
+console.log(error);
+
+});
+
+}else{
+
+document.getElementById("productDetails")
+.innerHTML =
+"<h2>Invalid Product ID</h2>";
+
+}
+
+</script>
+
+</body>
+</html>
